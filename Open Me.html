@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Truly Sorry</title>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #FFFBFB; /* Very Soft Warm Blush White */
+      --surface-color: #FFFFFF;
+      --accent-color: #D48C98; /* Muted Dusty Rose / Soft Pink */
+      --accent-light: rgba(212, 140, 152, 0.14);
+      --accent-hover: #BF7682;
+      --text-primary: #2C2C2C;
+      --text-secondary: #635B5D;
+      --border-color: #EFE5E7;
+      
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 32px 24px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .scroll-down:hover {
+      color: var(--accent-color);
+      transform: translateY(4px);
+    }
+
+    /* Reflection Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(212, 140, 152, 0.08);
+    }
+
+    .card-number {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent-color);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Peace Offering Selector */
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .offering-card {
+      background: var(--surface-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .offering-card:hover {
+      border-color: var(--accent-color);
+      transform: translateY(-3px);
+    }
+
+    .offering-card.selected {
+      border-color: var(--accent-color);
+      background-color: var(--accent-light);
+      box-shadow: 0 8px 20px rgba(212, 140, 152, 0.16);
+    }
+
+    .offering-icon {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .offering-card h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .offering-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .confirmation-box {
+      margin-top: 32px;
+      text-align: center;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #confirmationMessage {
+      background-color: var(--surface-color);
+      border: 1px solid var(--accent-color);
+      color: var(--text-primary);
+      padding: 16px 28px;
+      border-radius: 99px;
+      font-size: 0.98rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #confirmationMessage.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer Note */
+    .footer {
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background-color: var(--border-color);
+      margin: 0 auto 40px;
+    }
+
+    .closing-line {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .signature {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+
+    .reply-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .copy-status {
+      font-size: 0.88rem;
+      color: var(--accent-hover);
+      min-height: 20px;
+    }
+
+    /* Fade-in Scroll Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .offerings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .section {
+        padding: 64px 20px;
+      }
+
+      .offerings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #confirmationMessage {
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Minimalist Full-Screen Header -->
+  <header class="hero">
+    <div class="hero-content fade-in">
+      <p class="eyebrow">A quiet note for you</p>
+      <h1>I messed up, and I'm truly sorry.</h1>
+      <p class="subtitle">Take your time reading this. No rush, no pressure.</p>
+    </div>
+    <a href="#reflection" class="scroll-down" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <polyline points="19 12 12 19 5 12"></polyline>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- 2. Reflection Cards Section -->
+    <section id="reflection" class="container section">
+      <div class="section-header fade-in">
+        <h2>Taking a step back</h2>
+        <p>I wanted to put my thoughts down clearly, without making excuses.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <article class="card fade-in">
+          <span class="card-number">01</span>
+          <h3>What I Did Wrong</h3>
+          <p>
+            <!-- Edit your text here -->
+            I acted without thinking about how my words and actions would affect you. You deserved patience and understanding, and I fell short of giving you that.
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card fade-in">
+          <span class="card-number">02</span>
+          <h3>Why It Matters</h3>
+          <p>
+            <!-- Edit your text here -->
+            Our connection means the world to me. Hurting you or making you feel unappreciated is the last thing I ever want to do, and I hate that I caused you stress.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card fade-in">
+          <span class="card-number">03</span>
+          <h3>How I'll Do Better</h3>
+          <p>
+            <!-- Edit your text here -->
+            Moving forward, I promise to listen more carefully, pause before reacting, and make sure my actions consistently show how much I value you.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Peace Offering Selector -->
+    <section class="container section">
+      <div class="section-header fade-in">
+        <h2>How can I make it up to you?</h2>
+        <p>Whenever you're ready, pick whatever feels right to you.</p>
+      </div>
+
+      <div class="offerings-grid fade-in" id="offeringsGrid">
+        <button class="offering-card" data-choice="Coffee & Pastries" data-note="Your favorite drink and pastry are on me—no strings attached, just good company.">
+          <span class="offering-icon">☕</span>
+          <h4>Coffee & Pastries</h4>
+          <p>A quiet, low-pressure catch-up at your favorite spot.</p>
+        </button>
+
+        <button class="offering-card" data-choice="Dinner on Me" data-note="Pick the place or let me cook—I'll handle everything so you can just relax.">
+          <span class="offering-icon">🍽️</span>
+          <h4>Dinner on Me</h4>
+          <p>Your choice of restaurant or takeout, completely my treat.</p>
+        </button>
+
+        <button class="offering-card" data-choice="A Long Talk" data-note="I'm ready to sit down, listen with an open heart, and hear everything on your mind.">
+          <span class="offering-icon">💬</span>
+          <h4>A Long Talk</h4>
+          <p>An honest conversation where I just listen to your side.</p>
+        </button>
+
+        <button class="offering-card" data-choice="Space for Now" data-note="I completely understand and respect your boundaries. Take all the time you need—I'll be here whenever you're ready.">
+          <span class="offering-icon">🌿</span>
+          <h4>Space for Now</h4>
+          <p>Take your time. No pressure to talk until you feel ready.</p>
+        </button>
+      </div>
+
+      <!-- Dynamic Confirmation Box -->
+      <div class="confirmation-box" id="confirmationBox" aria-live="polite">
+        <p id="confirmationMessage"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Footer Note & Reply Action -->
+  <footer class="footer container fade-in">
+    <div class="divider"></div>
+    <p class="closing-line">With sincerity and care,</p>
+    <!-- Edit your name here -->
+    <p class="signature">[Your Name]</p>
+
+    <div class="reply-actions">
+      <button id="copyReplyBtn" class="btn-primary">Copy a Quick Reply to Send Me</button>
+      <span id="copyStatus" class="copy-status"></span>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Smooth Fade-In Scroll Animations
+      const faders = document.querySelectorAll(".fade-in");
+
+      const appearOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px"
+      };
+
+      const appearOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("appear");
+          observer.unobserve(entry.target);
+        });
+      }, appearOptions);
+
+      faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+      });
+
+      // 2. Interactive Peace Offering Selector
+      const offeringCards = document.querySelectorAll(".offering-card");
+      const confirmationMessage = document.getElementById("confirmationMessage");
+      let selectedChoice = null;
+
+      offeringCards.forEach(card => {
+        card.addEventListener("click", () => {
+          offeringCards.forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          
+          selectedChoice = card.getAttribute("data-choice");
+          const note = card.getAttribute("data-note");
+          
+          confirmationMessage.textContent = note;
+          confirmationMessage.classList.add("visible");
+        });
+      });
+
+      // 3. Copy Pre-Written Reply Text
+      const copyReplyBtn = document.getElementById("copyReplyBtn");
+      const copyStatus = document.getElementById("copyStatus");
+
+      copyReplyBtn.addEventListener("click", () => {
+        const replyText = selectedChoice
+          ? `Hey, I read your note. Thank you for apologizing. Let's go with "${selectedChoice}" whenever works for us.`
+          : `Hey, I read your note. Thank you for being honest and apologizing.`;
+
+        navigator.clipboard.writeText(replyText).then(() => {
+          copyStatus.textContent = "Copied to clipboard! You can paste it in a message now.";
+          setTimeout(() => {
+            copyStatus.textContent = "";
+          }, 4000);
+        }).catch(() => {
+          copyStatus.textContent = "Could not copy automatically—feel free to just text me!";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
