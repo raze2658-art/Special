@@ -15,7 +15,7 @@
       --card-sealed-bg: #FDF4F5; /* Delicate Pastel Pink Tint */
       --accent-color: #D48C98; /* Muted Dusty Rose / Soft Pink */
       --border-outer: #EEDCE0;
-      --border-inner: rgba(212, 140, 152, 0.38);
+      --border-inner: rgba(212, 140, 152, 0.35);
       --text-primary: #2C2C2C;
       --text-secondary: #635B5D;
       
@@ -37,13 +37,13 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 36px 20px;
+      padding: 36px 18px;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrapper {
       width: 100%;
-      max-width: 660px;
+      max-width: 720px;
     }
 
     /* Interactive Card Container */
@@ -69,17 +69,18 @@
     .card-frame {
       border: 1px solid var(--border-inner);
       border-radius: 12px;
-      padding: 56px 32px;
+      padding: 64px 48px;
       position: relative;
       transition: padding 0.4s ease, border-color 0.4s ease;
+      overflow: hidden;
     }
 
     /* Subtle Double-Line Inset Accent */
     .card-frame::before {
       content: "";
       position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(212, 140, 152, 0.15);
+      inset: 5px;
+      border: 1px solid rgba(212, 140, 152, 0.16);
       border-radius: 9px;
       pointer-events: none;
     }
@@ -87,34 +88,40 @@
     /* Corner Flourish Ornaments */
     .corner {
       position: absolute;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       color: var(--accent-color);
-      opacity: 0.75;
+      opacity: 0.8;
       pointer-events: none;
+      z-index: 2;
     }
 
-    .corner.top-left {
-      top: 10px;
-      left: 10px;
+    .corner.top-left { top: 10px; left: 10px; }
+    .corner.top-right { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner.bottom-left { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner.bottom-right { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    /* Repeating Botanical Side Vine Borders */
+    .side-vine {
+      position: absolute;
+      top: 44px;
+      bottom: 44px;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0.65;
+      background-repeat: repeat-y;
+      background-position: center top;
+      background-size: 24px 80px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='80' viewBox='0 0 24 80'%3E%3Cpath d='M12 0 Q15 20 12 40 Q9 60 12 80' fill='none' stroke='%23D48C98' stroke-width='1'/%3E%3Cpath d='M12 18 C7 14 4 17 5 22 C8 23 11 21 12 18 Z' fill='%23D48C98' fill-opacity='0.35' stroke='%23D48C98' stroke-width='0.8'/%3E%3Cpath d='M12 44 C17 40 20 43 19 48 C16 49 13 47 12 44 Z' fill='%23D48C98' fill-opacity='0.35' stroke='%23D48C98' stroke-width='0.8'/%3E%3Cpolygon points='12,64 14.5,67 12,70 9.5,67' fill='%23D48C98' fill-opacity='0.55'/%3E%3C/svg%3E");
     }
 
-    .corner.top-right {
-      top: 10px;
-      right: 10px;
+    .side-vine.left {
+      left: 14px;
+    }
+
+    .side-vine.right {
+      right: 14px;
       transform: scaleX(-1);
-    }
-
-    .corner.bottom-left {
-      bottom: 10px;
-      left: 10px;
-      transform: scaleY(-1);
-    }
-
-    .corner.bottom-right {
-      bottom: 10px;
-      right: 10px;
-      transform: scale(-1, -1);
     }
 
     /* Closed / Sealed State */
@@ -172,7 +179,7 @@
     }
 
     .apology-card.is-open .card-frame {
-      padding: 52px 48px;
+      padding: 54px 68px;
     }
 
     .apology-card.is-open .card-cover {
@@ -197,6 +204,16 @@
       transform: translateY(0);
     }
 
+    /* Top & Bottom Center Crest inside Letter */
+    .letter-crest {
+      text-align: center;
+      color: var(--accent-color);
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 24px;
+      opacity: 0.75;
+    }
+
     .letter-greeting {
       font-family: var(--font-serif);
       font-size: clamp(1.6rem, 3.5vw, 2rem);
@@ -214,7 +231,7 @@
     }
 
     .divider {
-      width: 44px;
+      width: 48px;
       height: 1px;
       background-color: var(--accent-color);
       margin: 40px 0 24px;
@@ -234,18 +251,28 @@
       color: var(--text-primary);
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       .apology-card {
-        padding: 12px;
+        padding: 10px;
       }
 
       .card-frame {
-        padding: 44px 20px;
+        padding: 48px 34px;
       }
 
       .apology-card.is-open .card-frame {
-        padding: 36px 22px;
+        padding: 40px 38px;
       }
+
+      .side-vine {
+        width: 18px;
+        background-size: 18px 64px;
+        top: 36px;
+        bottom: 36px;
+      }
+
+      .side-vine.left { left: 8px; }
+      .side-vine.right { right: 8px; }
 
       .corner {
         width: 18px;
@@ -254,7 +281,6 @@
     }
   </style>
 </head>
-
   <body>
 
   <main class="wrapper">
@@ -283,6 +309,10 @@
           <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
         </svg>
 
+        <!-- Decorative Left & Right Botanical Side Borders -->
+        <div class="side-vine left" aria-hidden="true"></div>
+        <div class="side-vine right" aria-hidden="true"></div>
+
         <!-- Front Cover (Visible Before Tapping) -->
         <div class="card-cover">
           <div class="wax-seal">♥</div>
@@ -292,6 +322,7 @@
 
         <!-- Inside Letter (Revealed After Tapping) -->
         <div class="card-letter" id="cardLetter">
+          <div class="letter-crest" aria-hidden="true">✦ &nbsp; ❀ &nbsp; ✦</div>
           <h2 class="letter-greeting">Dear Krysha,</h2>
           
           <div class="letter-body">
@@ -299,7 +330,7 @@
               I don't know how to start this without it sounding like every other time. I've said sorry so many times that the word has lost its meaning, and that's my fault, not yours. I told you I would change, and I didn't. I'm not going to dress that up.
             </p>
             <p>
-              What I did saying words I didn't mean to hurt you. I know it did. I know what it did to your trust in me, and I know I've made you feel hurt and disappointed.
+              What I did, saying words I didn't mean, hurt you. I know it did. I know what it did to your trust in me, and I know I've made you feel hurt and disappointed.
             </p>
             <p>
               And then I made it worse. I blocked you, so that when you were hurt, you couldn't even reach me. And I told you to go back to him, if he's that much better. I said it to wound you, and I knew exactly what I was doing. You didn't deserve that. I'm so sorry. I don't believe it, and I never should have said it.
@@ -362,3 +393,4 @@
   </script>
 </body>
 </html>
+
