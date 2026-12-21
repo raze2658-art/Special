@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Krysha</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #FFFBFB; /* Very Soft Warm Blush White */
+      --card-bg: #FFFFFF;
+      --card-sealed-bg: #FDF4F5; /* Delicate Pastel Pink Tint */
+      --accent-color: #D48C98; /* Muted Dusty Rose / Soft Pink */
+      --text-primary: #2C2C2C;
+      --text-secondary: #635B5D;
+      --border-color: #EEDCE0;
+      
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    /* Interactive Card Container */
+    .apology-card {
+      background-color: var(--card-sealed-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 64px 36px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 12px 36px rgba(212, 140, 152, 0.1);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .apology-card:hover:not(.is-open) {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 44px rgba(212, 140, 152, 0.16);
+      border-color: var(--accent-color);
+    }
+
+    /* Closed / Sealed State */
+    .card-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+
+    .wax-seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 16px rgba(212, 140, 152, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .apology-card:hover .wax-seal {
+      transform: scale(1.07);
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .tap-hint {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-color);
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    /* Open State */
+    .apology-card.is-open {
+      background-color: var(--card-bg);
+      text-align: left;
+      cursor: default;
+      padding: 52px 48px;
+    }
+
+    .apology-card.is-open .card-cover {
+      display: none;
+    }
+
+    .card-letter {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .apology-card.is-open .card-letter {
+      display: block;
+    }
+
+    .apology-card.is-open .card-letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-greeting {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.5vw, 2rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+
+    .letter-body p {
+      color: var(--text-primary);
+      font-size: 1.01rem;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 44px;
+      height: 1px;
+      background-color: var(--accent-color);
+      margin: 40px 0 24px;
+      opacity: 0.6;
+    }
+
+    .closing-line {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .signature {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 560px) {
+      .apology-card {
+        padding: 48px 24px;
+      }
+
+      .apology-card.is-open {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrapper">
+    <div class="apology-card" id="apologyCard" role="button" tabindex="0" aria-expanded="false" aria-label="Tap to open letter for Krysha">
+      
+      <!-- Front Cover (Visible Before Tapping) -->
+      <div class="card-cover">
+        <div class="wax-seal">♥</div>
+        <h1 class="cover-title">For Krysha</h1>
+        <p class="tap-hint">Tap to open</p>
+      </div>
+
+      <!-- Inside Letter (Revealed After Tapping) -->
+      <div class="card-letter" id="cardLetter">
+        <h2 class="letter-greeting">Dear Krysha,</h2>
+        
+        <div class="letter-body">
+          <p>
+            I don't know how to start this without it sounding like every other time. I've said sorry so many times that the word has lost its meaning, and that's my fault, not yours. I told you I would change, and I didn't. I'm not going to dress that up.
+          </p>
+          <p>
+            What I did, saying words I didn't mean, hurt you. I know it did. I know what it did to your trust in me, and I know I've made you feel hurt and disappointed.
+          </p>
+          <p>
+            And then I made it worse. I blocked you, so that when you were hurt, you couldn't even reach me. And I told you to go back to him, if he's that much better. I said it to wound you, and I knew exactly what I was doing. You didn't deserve that. I'm so sorry. I don't believe it, and I never should have said it.
+          </p>
+          <p>
+            I've had to look honestly at why I act this way, and the answer isn't flattering. It was my arrogance. I was so sure I was right that I couldn't hear you. It was my closed-mindedness, because when you tried to explain yourself, I had already decided and wasn't listening. And it was my ignorance, because I didn't understand what you were feeling, and I never bothered to ask. I chose those things over you, again and again. They're not excuses. They're what I have to fix in myself.
+          </p>
+          <p>
+            Every time I apologized before, I meant it. That's the awful truth. I felt the guilt; then I let it fade and went back to the same behavior. I made you forgive me over and over while I did nothing to earn it. I used your patience, and I'm ashamed of that.
+          </p>
+          <p>
+            You've had to wonder whether anything I say is real. You've had to brace yourself, and hope, and get let down again. You deserved someone whose words and actions matched, and I wasn't that person.
+          </p>
+          <p>
+            So I'm not going to promise anything. I've lost the right to. I'm going to learn to listen before reacting, and I've already started. Not because you asked, and not so you'll take me back, but because I can't keep being the person who hurts you.
+          </p>
+          <p>
+            I'm not asking you to forgive me. You don't have to answer this or ever trust me again. If you want to know how I'm doing, I'll tell you the truth, including if I slip. If you don't, I'll understand.
+          </p>
+          <p>
+            I'm sorry. Not just for what I did, but for the blocking, for pushing you away, for not listening, and for every time I said I'd be better and wasn't.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+        <p class="closing-line">Sincerely,</p>
+        <p class="signature">Yohei B. Komori</p>
+      </div>
+
+    </div>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const card = document.getElementById("apologyCard");
+      const letter = document.getElementById("cardLetter");
+
+      function openCard() {
+        if (card.classList.contains("is-open")) return;
+        
+        card.classList.add("is-open");
+        card.setAttribute("aria-expanded", "true");
+        card.removeAttribute("role");
+        card.removeAttribute("tabindex");
+
+        setTimeout(() => {
+          letter.classList.add("visible");
+        }, 50);
+      }
+
+      card.addEventListener("click", openCard);
+
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
