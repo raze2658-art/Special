@@ -43,7 +43,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle Falling Snow Canvas */
     #snowCanvas {
       position: fixed;
       inset: 0;
@@ -53,7 +52,6 @@
       z-index: 1;
     }
 
-    /* Decorative Pine & Holly Branches Outside the Card */
     .side-foliage {
       position: fixed;
       top: 0;
@@ -68,19 +66,9 @@
       opacity: 0.92;
     }
 
-    .side-foliage.left {
-      left: 0;
-    }
-
-    .side-foliage.right {
-      right: 0;
-      transform: scaleX(-1);
-    }
-
-    .side-foliage svg {
-      width: 100%;
-      height: auto;
-    }
+    .side-foliage.left { left: 0; }
+    .side-foliage.right { right: 0; transform: scaleX(-1); }
+    .side-foliage svg { width: 100%; height: auto; }
 
     .wrapper {
       width: 100%;
@@ -91,17 +79,10 @@
     }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Outer Card Container */
     .video-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-outer);
@@ -112,7 +93,6 @@
       position: relative;
     }
 
-    /* Inner Gold-Trimmed Stationery Frame */
     .card-frame {
       border: 1px solid rgba(197, 160, 89, 0.5);
       border-radius: 12px;
@@ -129,7 +109,6 @@
       pointer-events: none;
     }
 
-    /* Corner Flourish Ornaments */
     .corner {
       position: absolute;
       width: 26px;
@@ -171,28 +150,39 @@
       line-height: 1.6;
     }
 
-    /* Responsive Video Frame */
+    /* Clean Responsive Video Frame */
     .video-container {
       width: 100%;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      box-shadow: 0 12px 32px rgba(30, 58, 47, 0.14);
-      background-color: #14261F;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      box-shadow: 0 12px 32px rgba(30, 58, 47, 0.12);
+      background-color: #FAF8F5;
       position: relative;
       z-index: 2;
     }
 
-    .video-container video,
-    .video-container iframe {
+    .video-container video {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      object-fit: cover;
+      max-height: 70vh;
+      background-color: #000000;
     }
 
-    /* Navigation Back Link */
+    .video-error {
+      display: none;
+      padding: 36px 24px;
+      color: var(--crimson-accent);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .video-error strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
     .nav-footer {
       margin-top: 32px;
       position: relative;
@@ -220,40 +210,23 @@
       border-color: var(--evergreen);
     }
 
-    /* Responsive Scaling */
     @media (max-width: 1120px) {
-      .side-foliage {
-        width: 140px;
-        opacity: 0.65;
-      }
+      .side-foliage { width: 140px; opacity: 0.65; }
     }
 
     @media (max-width: 780px) {
-      .side-foliage {
-        width: 90px;
-        opacity: 0.45;
-      }
+      .side-foliage { width: 90px; opacity: 0.45; }
     }
 
     @media (max-width: 560px) {
-      .video-card {
-        padding: 10px;
-      }
-
-      .card-frame {
-        padding: 36px 20px;
-      }
-
-      .corner {
-        width: 18px;
-        height: 18px;
-      }
+      .video-card { padding: 10px; }
+      .card-frame { padding: 36px 20px; }
+      .corner { width: 18px; height: 18px; }
     }
   </style>
 </head>
-<body>
+  <body>
 
-  <!-- Subtle Falling Snowflakes -->
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Left Side Pine & Holly Branches -->
@@ -318,7 +291,6 @@
   <main class="wrapper">
     <div class="video-card">
       <div class="card-frame">
-        <!-- Decorative Gold Corner Flourishes -->
         <svg class="corner top-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
           <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
           <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
@@ -346,14 +318,17 @@
 
         <!-- Video Player -->
         <div class="video-container">
-          <!-- Put your video file in the same folder and update the filename below -->
-          <video controls playsinline preload="metadata">
+          <video id="holidayVideo" controls playsinline webkit-playsinline preload="auto">
             <source src="christmas-video.mp4" type="video/mp4">
+            <source src="christmas-video.mov" type="video/quicktime">
             Your browser does not support the video tag.
           </video>
+          <div class="video-error" id="videoError">
+            <strong>Video couldn't load</strong>
+            Make sure your video file is named <code>christmas-video.mp4</code> in the same folder and encoded as standard MP4 (H.264).
+          </div>
         </div>
 
-        <!-- Back to Letter Link -->
         <div class="nav-footer">
           <a href="Merry Christmas.html" class="back-link">← Back to Letter</a>
         </div>
@@ -362,6 +337,19 @@
   </main>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // 1. Video Load Error Fallback
+      const video = document.getElementById("holidayVideo");
+      const errorBox = document.getElementById("videoError");
+      const sources = video.querySelectorAll("source");
+
+      if (sources.length > 0) {
+        sources[sources.length - 1].addEventListener("error", () => {
+          video.style.display = "none";
+          errorBox.style.display = "block";
+        });
+      }
+
+      // 2. Gentle Falling Snowflakes Animation
       const canvas = document.getElementById("snowCanvas");
       const ctx = canvas.getContext("2d");
       let width = (canvas.width = window.innerWidth);
@@ -407,3 +395,4 @@
   </script>
 </body>
 </html>
+
