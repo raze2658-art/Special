@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #F7F4EF; /* Warm Holiday Cream */
+      --card-bg: #FFFFFF;
+      --card-sealed-bg: #1E3A2F; /* Deep Evergreen */
+      --crimson-accent: #9E2A2B; /* Classic Holiday Crimson */
+      --gold-accent: #C5A059; /* Soft Champagne Gold */
+      --border-outer: #E2DDD5;
+      --text-primary: #262626;
+      --text-secondary: #5C5C5C;
+      
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 20px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Falling Snow Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Decorative Pine & Holly Branches Outside the Card */
+    .side-foliage {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 240px;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 0;
+      opacity: 0.92;
+    }
+
+    .side-foliage.left {
+      left: 0;
+    }
+
+    .side-foliage.right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .side-foliage svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Interactive Christmas Card Container */
+    .christmas-card {
+      background-color: var(--card-sealed-bg);
+      border: 1px solid #162C23;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 18px 46px rgba(30, 58, 47, 0.22);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .christmas-card:hover:not(.is-open) {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 54px rgba(30, 58, 47, 0.28);
+    }
+
+    /* Inner Gold-Trimmed Stationery Frame */
+    .card-frame {
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      border-radius: 12px;
+      padding: 68px 44px;
+      position: relative;
+      transition: padding 0.4s ease, border-color 0.4s ease;
+    }
+
+    .card-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(197, 160, 89, 0.22);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    /* Corner Flourish Ornaments */
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      color: var(--gold-accent);
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .corner.top-left { top: 10px; left: 10px; }
+    .corner.top-right { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner.bottom-left { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner.bottom-right { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    /* Closed / Sealed Evergreen Cover */
+    .card-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wax-seal {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--crimson-accent);
+      color: #F7F4EF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(197, 160, 89, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .christmas-card:hover .wax-seal {
+      transform: scale(1.07);
+    }
+
+    .cover-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      font-weight: 500;
+      margin-bottom: 14px;
+      color: #F7F4EF;
+    }
+
+    .tap-hint {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(247, 244, 239, 0.75);
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    /* Open State (Crisp Warm Ivory Inside) */
+    .christmas-card.is-open {
+      background-color: var(--card-bg);
+      border-color: var(--border-outer);
+      text-align: left;
+      cursor: default;
+      box-shadow: 0 16px 42px rgba(30, 58, 47, 0.1);
+    }
+
+    .christmas-card.is-open .card-frame {
+      padding: 54px 48px;
+      border-color: rgba(197, 160, 89, 0.45);
+    }
+
+    .christmas-card.is-open .card-cover {
+      display: none;
+    }
+
+    .card-letter {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .christmas-card.is-open .card-letter {
+      display: block;
+    }
+
+    .christmas-card.is-open .card-letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-crest {
+      text-align: center;
+      color: var(--crimson-accent);
+      font-size: 0.95rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 24px;
+      opacity: 0.85;
+    }
+
+    .letter-greeting {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.05rem);
+      font-weight: 500;
+      color: #1E3A2F;
+      margin-bottom: 26px;
+    }
+
+    .letter-body p {
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 52px;
+      height: 1px;
+      background-color: var(--gold-accent);
+      margin: 38px 0 24px;
+    }
+
+    .closing-line {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .signature {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-style: italic;
+      color: #1E3A2F;
+    }
+
+    /* Responsive Scaling */
+    @media (max-width: 1120px) {
+      .side-foliage {
+        width: 140px;
+        opacity: 0.65;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .side-foliage {
+        width: 90px;
+        opacity: 0.45;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .christmas-card {
+        padding: 10px;
+      }
+
+      .card-frame {
+        padding: 48px 24px;
+      }
+
+      .christmas-card.is-open .card-frame {
+        padding: 38px 24px;
+      }
+
+      .corner {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Falling Snowflakes -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Left Side Pine & Holly Branches -->
+  <div class="side-foliage left" aria-hidden="true">
+    <!-- Top-Left Holiday Branch -->
+    <svg viewBox="0 0 220 340" fill="none" xmlns="http://w3.org">
+      <!-- Woody Branch -->
+      <path d="M-10 30 C65 55, 115 110, 145 190" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50 62 C95 45, 138 50, 172 72" stroke="#7A6552" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Pine Needles -->
+      <path d="M65 56 L82 34 M78 52 L98 32 M92 50 L114 34 M108 50 L128 38 M124 54 L144 44" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M72 60 L92 74 M88 56 L108 72 M104 54 L124 72 M120 56 L138 76" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M95 115 L122 102 M106 130 L134 118 M116 146 L144 136 M126 162 L152 154" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Holly Leaves -->
+      <path d="M135 65 C152 48, 175 52, 182 68 C165 76, 148 74, 135 65 Z" fill="#234838"/>
+      <path d="M128 175 C148 165, 170 175, 168 194 C150 196, 136 188, 128 175 Z" fill="#234838"/>
+      <!-- Red Holly Berries -->
+      <circle cx="136" cy="74" r="5" fill="#9E2A2B"/>
+      <circle cx="145" cy="79" r="4.5" fill="#B53839"/>
+      <circle cx="134" cy="83" r="4.5" fill="#9E2A2B"/>
+      <circle cx="142" cy="188" r="5.5" fill="#9E2A2B"/>
+      <circle cx="151" cy="195" r="4.5" fill="#B53839"/>
+      <!-- Gold Star Accent -->
+      <path d="M168 120 L170 126 L176 128 L170 130 L168 136 L166 130 L160 128 L166 126 Z" fill="#C5A059"/>
+    </svg>
+
+    <!-- Bottom-Left Holiday Branch -->
+    <svg viewBox="0 0 220 300" fill="none" xmlns="http://w3.org">
+      <path d="M-10 270 C55 245, 105 190, 135 115" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M60 228 L88 214 M74 214 L102 200 M88 198 L116 184 M102 180 L128 166" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M68 234 L94 250 M84 220 L110 238 M98 204 L124 222" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M122 128 C142 114, 164 120, 166 138 C148 144, 132 138, 122 128 Z" fill="#234838"/>
+      <circle cx="130" cy="142" r="5" fill="#9E2A2B"/>
+      <circle cx="139" cy="147" r="4.5" fill="#B53839"/>
+      <circle cx="128" cy="151" r="4.5" fill="#9E2A2B"/>
+    </svg>
+  </div>
+
+  <!-- Right Side Pine & Holly Branches (Mirrored) -->
+  <div class="side-foliage right" aria-hidden="true">
+    <svg viewBox="0 0 220 340" fill="none" xmlns="http://w3.org">
+      <path d="M-10 30 C65 55, 115 110, 145 190" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50 62 C95 45, 138 50, 172 72" stroke="#7A6552" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M65 56 L82 34 M78 52 L98 32 M92 50 L114 34 M108 50 L128 38 M124 54 L144 44" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M72 60 L92 74 M88 56 L108 72 M104 54 L124 72 M120 56 L138 76" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M95 115 L122 102 M106 130 L134 118 M116 146 L144 136 M126 162 L152 154" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M135 65 C152 48, 175 52, 182 68 C165 76, 148 74, 135 65 Z" fill="#234838"/>
+      <path d="M128 175 C148 165, 170 175, 168 194 C150 196, 136 188, 128 175 Z" fill="#234838"/>
+      <circle cx="136" cy="74" r="5" fill="#9E2A2B"/>
+      <circle cx="145" cy="79" r="4.5" fill="#B53839"/>
+      <circle cx="134" cy="83" r="4.5" fill="#9E2A2B"/>
+      <circle cx="142" cy="188" r="5.5" fill="#9E2A2B"/>
+      <circle cx="151" cy="195" r="4.5" fill="#B53839"/>
+      <path d="M168 120 L170 126 L176 128 L170 130 L168 136 L166 130 L160 128 L166 126 Z" fill="#C5A059"/>
+    </svg>
+
+    <svg viewBox="0 0 220 300" fill="none" xmlns="http://w3.org">
+      <path d="M-10 270 C55 245, 105 190, 135 115" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M60 228 L88 214 M74 214 L102 200 M88 198 L116 184 M102 180 L128 166" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M68 234 L94 250 M84 220 L110 238 M98 204 L124 222" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M122 128 C142 114, 164 120, 166 138 C148 144, 132 138, 122 128 Z" fill="#234838"/>
+      <circle cx="130" cy="142" r="5" fill="#9E2A2B"/>
+      <circle cx="139" cy="147" r="4.5" fill="#B53839"/>
+      <circle cx="128" cy="151" r="4.5" fill="#9E2A2B"/>
+    </svg>
+  </div>
+  <!-- Center Christmas Card -->
+  <main class="wrapper">
+    <div class="christmas-card" id="christmasCard" role="button" tabindex="0" aria-expanded="false" aria-label="Tap to open Christmas card">
+      
+      <div class="card-frame">
+        <!-- Decorative Gold Corner Flourishes -->
+        <svg class="corner top-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="corner top-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="corner bottom-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="corner bottom-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+
+        <!-- Front Cover (Visible Before Tapping) -->
+        <div class="card-cover">
+          <div class="wax-seal">❄</div>
+          <p class="cover-eyebrow">Season's Greetings</p>
+          <h1 class="cover-title">Merry Christmas</h1>
+          <p class="tap-hint">Tap to open</p>
+        </div>
+
+        <!-- Inside Letter (Revealed After Tapping) -->
+        <div class="card-letter" id="cardLetter">
+          <div class="letter-crest" aria-hidden="true">✦ &nbsp; ❄ &nbsp; ✦</div>
+          <!-- Edit recipient name here -->
+          <h2 class="letter-greeting">Merry Christmas, [Name]</h2>
+          
+          <div class="letter-body">
+            <p>
+              <!-- Edit your Christmas message here -->
+              As the year comes to a close, I wanted to send a quiet note to wish you a warm, peaceful, and joyful Christmas.
+            </p>
+            <p>
+              May your holidays be filled with good food, genuine laughter, and plenty of time to rest with the people who matter most to you. Thank you for being such a bright part of this year.
+            </p>
+            <p>
+              Wishing you comfort, happiness, and every good thing in the new year ahead.
+            </p>
+          </div>
+
+          <div class="divider"></div>
+          <p class="closing-line">Warmest holiday wishes,</p>
+          <!-- Edit your name here -->
+          <p class="signature">Yohei B. Komori</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Tap-to-Open Card Logic
+      const card = document.getElementById("christmasCard");
+      const letter = document.getElementById("cardLetter");
+
+      function openCard() {
+        if (card.classList.contains("is-open")) return;
+        
+        card.classList.add("is-open");
+        card.setAttribute("aria-expanded", "true");
+        card.removeAttribute("role");
+        card.removeAttribute("tabindex");
+
+        setTimeout(() => {
+          letter.classList.add("visible");
+        }, 50);
+      }
+
+      card.addEventListener("click", openCard);
+
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
+        }
+      });
+
+      // 2. Gentle Falling Snowflakes Animation
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 1.2,
+        speedY: Math.random() * 0.7 + 0.3,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.5 + 0.25
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach(flake => {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(197, 160, 89, ${flake.opacity * 0.55})`; // Soft gold-tinted snow visible on cream
+          ctx.fill();
+
+          flake.y += flake.speedY;
+          flake.x += flake.speedX;
+
+          if (flake.y > height) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x > width) flake.x = 0;
+          if (flake.x < 0) flake.x = width;
+        });
+        requestAnimationFrame(drawSnow);
+      }
+
+      drawSnow();
+    });
+  </script>
+</body>
+</html>
