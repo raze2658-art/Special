@@ -10,7 +10,7 @@
   
   <style>
     :root {
-      --bg-color: #F7F4EF; /* Warm Holiday Cream */
+      --bg-color: #F7F4EF;
       --card-bg: #FFFFFF;
       --evergreen: #1E3A2F;
       --crimson-accent: #9E2A2B;
@@ -150,37 +150,23 @@
       line-height: 1.6;
     }
 
-    /* Clean Responsive Video Frame */
+    /* Responsive YouTube Embed Frame */
     .video-container {
       width: 100%;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(197, 160, 89, 0.55);
       box-shadow: 0 12px 32px rgba(30, 58, 47, 0.12);
-      background-color: #FAF8F5;
+      background-color: #000000;
       position: relative;
       z-index: 2;
     }
 
-    .video-container video {
+    .video-container iframe {
       display: block;
       width: 100%;
-      max-height: 70vh;
-      background-color: #000000;
-    }
-
-    .video-error {
-      display: none;
-      padding: 36px 24px;
-      color: var(--crimson-accent);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    .video-error strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 1.05rem;
+      aspect-ratio: 16 / 9;
+      border: none;
     }
 
     .nav-footer {
@@ -225,11 +211,10 @@
     }
   </style>
 </head>
-  <body>
+<body>
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- Left Side Pine & Holly Branches -->
   <div class="side-foliage left" aria-hidden="true">
     <svg viewBox="0 0 220 340" fill="none" xmlns="http://w3.org">
       <path d="M-10 30 C65 55, 115 110, 145 190" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
@@ -258,7 +243,6 @@
     </svg>
   </div>
 
-  <!-- Right Side Pine & Holly Branches -->
   <div class="side-foliage right" aria-hidden="true">
     <svg viewBox="0 0 220 340" fill="none" xmlns="http://w3.org">
       <path d="M-10 30 C65 55, 115 110, 145 190" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
@@ -287,7 +271,6 @@
     </svg>
   </div>
 
-  <!-- Main Video Card -->
   <main class="wrapper">
     <div class="video-card">
       <div class="card-frame">
@@ -316,17 +299,15 @@
         <h1 class="page-title">A Little Video For You</h1>
         <p class="subtitle">I put this together for you—press play whenever you're ready.</p>
 
-        <!-- Video Player -->
+        <!-- Embedded YouTube Video -->
         <div class="video-container">
-          <video id="holidayVideo" controls playsinline webkit-playsinline preload="auto">
-            <source src="christmas-video.mp4" type="video/mp4">
-            <source src="christmas-video.mov" type="video/quicktime">
-            Your browser does not support the video tag.
-          </video>
-          <div class="video-error" id="videoError">
-            <strong>Video couldn't load</strong>
-            Make sure your video file is named <code>christmas-video.mp4</code> in the same folder and encoded as standard MP4 (H.264).
-          </div>
+          <iframe 
+            src="https://youtube.com" 
+            title="A Christmas Video For Krysha"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
         </div>
 
         <div class="nav-footer">
@@ -337,19 +318,6 @@
   </main>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // 1. Video Load Error Fallback
-      const video = document.getElementById("holidayVideo");
-      const errorBox = document.getElementById("videoError");
-      const sources = video.querySelectorAll("source");
-
-      if (sources.length > 0) {
-        sources[sources.length - 1].addEventListener("error", () => {
-          video.style.display = "none";
-          errorBox.style.display = "block";
-        });
-      }
-
-      // 2. Gentle Falling Snowflakes Animation
       const canvas = document.getElementById("snowCanvas");
       const ctx = canvas.getContext("2d");
       let width = (canvas.width = window.innerWidth);
@@ -395,4 +363,3 @@
   </script>
 </body>
 </html>
-
