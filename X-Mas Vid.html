@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Christmas Video For Krysha</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #F7F4EF; /* Warm Holiday Cream */
+      --card-bg: #FFFFFF;
+      --evergreen: #1E3A2F;
+      --crimson-accent: #9E2A2B;
+      --gold-accent: #C5A059;
+      --border-outer: #E2DDD5;
+      --text-primary: #262626;
+      --text-secondary: #5C5C5C;
+      
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 20px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Falling Snow Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Decorative Pine & Holly Branches Outside the Card */
+    .side-foliage {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 240px;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 0;
+      opacity: 0.92;
+    }
+
+    .side-foliage.left {
+      left: 0;
+    }
+
+    .side-foliage.right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .side-foliage svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 740px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Outer Card Container */
+    .video-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-outer);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(30, 58, 47, 0.12);
+      position: relative;
+    }
+
+    /* Inner Gold-Trimmed Stationery Frame */
+    .card-frame {
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      border-radius: 12px;
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .card-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    /* Corner Flourish Ornaments */
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      color: var(--gold-accent);
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .corner.top-left { top: 10px; left: 10px; }
+    .corner.top-right { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner.bottom-left { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner.bottom-right { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--crimson-accent);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      font-weight: 500;
+      color: var(--evergreen);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* Responsive Video Frame */
+    .video-container {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 12px 32px rgba(30, 58, 47, 0.14);
+      background-color: #14261F;
+      position: relative;
+      z-index: 2;
+    }
+
+    .video-container video,
+    .video-container iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      object-fit: cover;
+    }
+
+    /* Navigation Back Link */
+    .nav-footer {
+      margin-top: 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--evergreen);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 10px 20px;
+      border-radius: 99px;
+      border: 1px solid rgba(30, 58, 47, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background-color: var(--evergreen);
+      color: #F7F4EF;
+      border-color: var(--evergreen);
+    }
+
+    /* Responsive Scaling */
+    @media (max-width: 1120px) {
+      .side-foliage {
+        width: 140px;
+        opacity: 0.65;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .side-foliage {
+        width: 90px;
+        opacity: 0.45;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .video-card {
+        padding: 10px;
+      }
+
+      .card-frame {
+        padding: 36px 20px;
+      }
+
+      .corner {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Falling Snowflakes -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Left Side Pine & Holly Branches -->
+  <div class="side-foliage left" aria-hidden="true">
+    <svg viewBox="0 0 220 340" fill="none" xmlns="http://w3.org">
+      <path d="M-10 30 C65 55, 115 110, 145 190" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50 62 C95 45, 138 50, 172 72" stroke="#7A6552" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M65 56 L82 34 M78 52 L98 32 M92 50 L114 34 M108 50 L128 38 M124 54 L144 44" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M72 60 L92 74 M88 56 L108 72 M104 54 L124 72 M120 56 L138 76" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M95 115 L122 102 M106 130 L134 118 M116 146 L144 136 M126 162 L152 154" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M135 65 C152 48, 175 52, 182 68 C165 76, 148 74, 135 65 Z" fill="#234838"/>
+      <path d="M128 175 C148 165, 170 175, 168 194 C150 196, 136 188, 128 175 Z" fill="#234838"/>
+      <circle cx="136" cy="74" r="5" fill="#9E2A2B"/>
+      <circle cx="145" cy="79" r="4.5" fill="#B53839"/>
+      <circle cx="134" cy="83" r="4.5" fill="#9E2A2B"/>
+      <circle cx="142" cy="188" r="5.5" fill="#9E2A2B"/>
+      <circle cx="151" cy="195" r="4.5" fill="#B53839"/>
+      <path d="M168 120 L170 126 L176 128 L170 130 L168 136 L166 130 L160 128 L166 126 Z" fill="#C5A059"/>
+    </svg>
+
+    <svg viewBox="0 0 220 300" fill="none" xmlns="http://w3.org">
+      <path d="M-10 270 C55 245, 105 190, 135 115" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M60 228 L88 214 M74 214 L102 200 M88 198 L116 184 M102 180 L128 166" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M68 234 L94 250 M84 220 L110 238 M98 204 L124 222" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M122 128 C142 114, 164 120, 166 138 C148 144, 132 138, 122 128 Z" fill="#234838"/>
+      <circle cx="130" cy="142" r="5" fill="#9E2A2B"/>
+      <circle cx="139" cy="147" r="4.5" fill="#B53839"/>
+      <circle cx="128" cy="151" r="4.5" fill="#9E2A2B"/>
+    </svg>
+  </div>
+
+  <!-- Right Side Pine & Holly Branches -->
+  <div class="side-foliage right" aria-hidden="true">
+    <svg viewBox="0 0 220 340" fill="none" xmlns="http://w3.org">
+      <path d="M-10 30 C65 55, 115 110, 145 190" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50 62 C95 45, 138 50, 172 72" stroke="#7A6552" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M65 56 L82 34 M78 52 L98 32 M92 50 L114 34 M108 50 L128 38 M124 54 L144 44" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M72 60 L92 74 M88 56 L108 72 M104 54 L124 72 M120 56 L138 76" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M95 115 L122 102 M106 130 L134 118 M116 146 L144 136 M126 162 L152 154" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M135 65 C152 48, 175 52, 182 68 C165 76, 148 74, 135 65 Z" fill="#234838"/>
+      <path d="M128 175 C148 165, 170 175, 168 194 C150 196, 136 188, 128 175 Z" fill="#234838"/>
+      <circle cx="136" cy="74" r="5" fill="#9E2A2B"/>
+      <circle cx="145" cy="79" r="4.5" fill="#B53839"/>
+      <circle cx="134" cy="83" r="4.5" fill="#9E2A2B"/>
+      <circle cx="142" cy="188" r="5.5" fill="#9E2A2B"/>
+      <circle cx="151" cy="195" r="4.5" fill="#B53839"/>
+      <path d="M168 120 L170 126 L176 128 L170 130 L168 136 L166 130 L160 128 L166 126 Z" fill="#C5A059"/>
+    </svg>
+
+    <svg viewBox="0 0 220 300" fill="none" xmlns="http://w3.org">
+      <path d="M-10 270 C55 245, 105 190, 135 115" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>
+      <path d="M60 228 L88 214 M74 214 L102 200 M88 198 L116 184 M102 180 L128 166" stroke="#2D5A46" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M68 234 L94 250 M84 220 L110 238 M98 204 L124 222" stroke="#3B6E57" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M122 128 C142 114, 164 120, 166 138 C148 144, 132 138, 122 128 Z" fill="#234838"/>
+      <circle cx="130" cy="142" r="5" fill="#9E2A2B"/>
+      <circle cx="139" cy="147" r="4.5" fill="#B53839"/>
+      <circle cx="128" cy="151" r="4.5" fill="#9E2A2B"/>
+    </svg>
+  </div>
+
+  <!-- Main Video Card -->
+  <main class="wrapper">
+    <div class="video-card">
+      <div class="card-frame">
+        <!-- Decorative Gold Corner Flourishes -->
+        <svg class="corner top-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="corner top-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="corner bottom-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="corner bottom-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22"/>
+          <path d="M6 16V8C6 6.89543 6.89543 6 8 6H16"/>
+          <circle cx="4" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+
+        <p class="eyebrow">One More Thing</p>
+        <h1 class="page-title">A Little Video For You</h1>
+        <p class="subtitle">I put this together for you—press play whenever you're ready.</p>
+
+        <!-- Video Player -->
+        <div class="video-container">
+          <!-- Put your video file in the same folder and update the filename below -->
+          <video controls playsinline preload="metadata">
+            <source src="christmas-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <!-- Back to Letter Link -->
+        <div class="nav-footer">
+          <a href="index.html" class="back-link">← Back to Letter</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 1.2,
+        speedY: Math.random() * 0.7 + 0.3,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.5 + 0.25
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach(flake => {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(197, 160, 89, ${flake.opacity * 0.55})`;
+          ctx.fill();
+
+          flake.y += flake.speedY;
+          flake.x += flake.speedX;
+
+          if (flake.y > height) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x > width) flake.x = 0;
+          if (flake.x < 0) flake.x = width;
+        });
+        requestAnimationFrame(drawSnow);
+      }
+
+      drawSnow();
+    });
+  </script>
+</body>
+</html>
