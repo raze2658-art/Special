@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merry Christmas</title>
+  <title>Merry Christmas, Krysha</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -84,7 +84,7 @@
 
     .wrapper {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       position: relative;
       z-index: 2;
     }
@@ -246,12 +246,13 @@
       font-size: clamp(1.6rem, 3.5vw, 2.05rem);
       font-weight: 500;
       color: #1E3A2F;
+      line-height: 1.3;
       margin-bottom: 26px;
     }
 
     .letter-body p {
       color: var(--text-primary);
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       font-weight: 300;
       line-height: 1.85;
       margin-bottom: 22px;
@@ -383,7 +384,7 @@
   </div>
   <!-- Center Christmas Card -->
   <main class="wrapper">
-    <div class="christmas-card" id="christmasCard" role="button" tabindex="0" aria-expanded="false" aria-label="Tap to open Christmas card">
+    <div class="christmas-card" id="christmasCard" role="button" tabindex="0" aria-expanded="false" aria-label="Tap to open Christmas card for Krysha">
       
       <div class="card-frame">
         <!-- Decorative Gold Corner Flourishes -->
@@ -411,33 +412,42 @@
         <!-- Front Cover (Visible Before Tapping) -->
         <div class="card-cover">
           <div class="wax-seal">❄</div>
-          <p class="cover-eyebrow">Season's Greetings</p>
-          <h1 class="cover-title">Merry Christmas</h1>
+          <p class="cover-eyebrow">Merry Christmas</p>
+          <h1 class="cover-title">For Krysha</h1>
           <p class="tap-hint">Tap to open</p>
         </div>
 
         <!-- Inside Letter (Revealed After Tapping) -->
         <div class="card-letter" id="cardLetter">
           <div class="letter-crest" aria-hidden="true">✦ &nbsp; ❄ &nbsp; ✦</div>
-          <!-- Edit recipient name here -->
-          <h2 class="letter-greeting">Merry Christmas, [Name]</h2>
+          <h2 class="letter-greeting">Hi Krysha,<br>Merry Christmas.</h2>
           
           <div class="letter-body">
             <p>
-              <!-- Edit your Christmas message here -->
-              As the year comes to a close, I wanted to send a quiet note to wish you a warm, peaceful, and joyful Christmas.
+              I've been wanting to write this for a while, and Christmas feels like the right time to say what I don't say often enough.
             </p>
             <p>
-              May your holidays be filled with good food, genuine laughter, and plenty of time to rest with the people who matter most to you. Thank you for being such a bright part of this year.
+              First, I want to thank God for bringing you into my life. When I think about everything that had to line up for us to meet, I can't see it as a coincidence. I didn't expect you to come into my life, but you made it brighter. You're one of the greatest blessings I've been given, and I don't want to go through another year without saying so.
             </p>
             <p>
-              Wishing you comfort, happiness, and every good thing in the new year ahead.
+              And I want to thank you. Thank you for the way you care, for the good you bring into my days, and for the patience you've shown me when I didn't make it easy.
+            </p>
+            <p>
+              Thank you most of all for always giving me chances. We've had our fights, and I've made mistakes more times than I want to count, and still you chose to stay and let me try again. I know that wasn't easy. I know it took strength and love that I didn't always deserve. Your grace has taught me more about what it means to love someone than anything else has, and I don't take it for granted.
+            </p>
+            <p>
+              What I want you to know is that I see it. I see how much you've given, and I want to answer it with how I show up for you: listening before I react, being gentle when I'm frustrated, and keeping my word. I'm still learning, and I won't pretend I've figured it all out, but you're worth every bit of the effort.
+            </p>
+            <p>
+              This Christmas, I hope you feel as loved and appreciated as you make me feel. I hope you get real rest, laughter, and peace, and that the new year brings you good health, happiness, and everything you've been working toward and more.
+            </p>
+            <p>
+              I'm grateful for you today and every day. Merry Christmas.
             </p>
           </div>
 
           <div class="divider"></div>
-          <p class="closing-line">Warmest holiday wishes,</p>
-          <!-- Edit your name here -->
+          <p class="closing-line">With all my love,</p>
           <p class="signature">Yohei B. Komori</p>
         </div>
       </div>
@@ -497,7 +507,7 @@
         flakes.forEach(flake => {
           ctx.beginPath();
           ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(197, 160, 89, ${flake.opacity * 0.55})`; // Soft gold-tinted snow visible on cream
+          ctx.fillStyle = `rgba(197, 160, 89, ${flake.opacity * 0.55})`;
           ctx.fill();
 
           flake.y += flake.speedY;
